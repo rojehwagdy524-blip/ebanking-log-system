@@ -1,0 +1,14 @@
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.auth-card { max-width: 440px; margin: 2rem auto; }
+.balance { font-size: 2.2rem; font-weight: 700; }
+.stat-card .value { font-size: 1.8rem; font-weight: 700; }
+.table td, .table th { vertical-align: middle; }
+.badge-Success, .badge-Active, .badge-Confirmed { background: #198754; }
+.badge-Failed, .badge-Inactive { background: #dc3545; }
+.badge-New { background: #fd7e14; }
+.badge-Dismissed { background: #6c757d; }
+@media (max-width: 576px) {
+  .balance { font-size: 1.7rem; }
+  .table { font-size: .85rem; }
+}

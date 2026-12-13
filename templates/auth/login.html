@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Login - E-Banking{% endblock %}
+{% block content %}
+<div class="card shadow-sm auth-card">
+  <div class="card-body p-4">
+    <h3 class="card-title mb-1">Welcome back</h3>
+    <p class="text-muted mb-4">Log in to your E-Banking account</p>
+    <form method="post" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" type="email" id="email" name="email" value="{{ email }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password" required>
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Login</button>
+    </form>
+    <p class="text-center mt-3 mb-0">New customer? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

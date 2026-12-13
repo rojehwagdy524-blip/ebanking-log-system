@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Register - E-Banking{% endblock %}
+{% block content %}
+<div class="card shadow-sm auth-card">
+  <div class="card-body p-4">
+    <h3 class="card-title mb-1">Create account</h3>
+    <p class="text-muted mb-4">A bank account is opened for you automatically.</p>
+    <form method="post" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="full_name">Full name</label>
+        <input class="form-control" id="full_name" name="full_name" value="{{ form.full_name }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" type="email" id="email" name="email" value="{{ form.email }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="phone">Phone number</label>
+        <input class="form-control" id="phone" name="phone" value="{{ form.phone }}" placeholder="01xxxxxxxxx" required>
+        <div class="form-text">11 digits.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password" required>
+        <div class="form-text">At least 8 characters with letters and numbers.</div>
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Register</button>
+    </form>
+    <p class="text-center mt-3 mb-0">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Manage customers</h4>
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table table-striped mb-0">
+  <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Account</th><th class="text-end">Balance</th><th>Status</th><th>Registered</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for c in customers %}
+  <tr>
+    <td>{{ c.user_id }}</td><td>{{ c.full_name }}</td><td>{{ c.email }}</td><td>{{ c.phone }}</td>
+    <td>{{ c.account_number }}</td><td class="text-end">{{ c.balance|egp }}</td>
+    <td><span class="badge badge-{{ c.status }}">{{ c.status }}</span></td><td class="small">{{ c.created_at[:10] }}</td>
+    <td>
+      <form method="post" action="{{ url_for('admin.set_status', user_id=c.user_id, action='deactivate' if c.status == 'Active' else 'activate') }}">
+        {% if c.status == 'Active' %}<button class="btn btn-sm btn-outline-danger">Deactivate</button>
+        {% else %}<button class="btn btn-sm btn-outline-success">Activate</button>{% endif %}
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

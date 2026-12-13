@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Hello, {{ account.full_name }}</h4>
+<div class="row g-3">
+  <div class="col-md-5">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted">Current balance</div>
+        <div class="balance text-primary">{{ account.balance|egp }}</div>
+        <hr>
+        <dl class="row mb-0 small">
+          <dt class="col-5">Account number</dt><dd class="col-7">{{ account.account_number }}</dd>
+          <dt class="col-5">Owner</dt><dd class="col-7">{{ account.full_name }}</dd>
+          <dt class="col-5">Status</dt><dd class="col-7"><span class="badge badge-{{ account.status }}">{{ account.status }}</span></dd>
+          <dt class="col-5">Opened</dt><dd class="col-7">{{ account.created_at[:10] }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="card-title">Quick actions</h6>
+        <div class="d-grid gap-2 d-sm-flex mb-3">
+          <a class="btn btn-success" href="{{ url_for('transaction.make', kind='deposit') }}">Deposit</a>
+          <a class="btn btn-warning" href="{{ url_for('transaction.make', kind='withdraw') }}">Withdraw</a>
+          <a class="btn btn-primary" href="{{ url_for('transaction.make', kind='transfer') }}">Transfer</a>
+        </div>
+        <h6>Recent transactions</h6>
+        <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>ID</th><th>Type</th><th class="text-end">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+          {% for t in recent %}
+            <tr><td class="small">{{ t.transaction_id }}</td><td>{{ t.transaction_type }}</td>
+                <td class="text-end">{{ t.amount|egp }}</td>
+                <td><span class="badge badge-{{ t.status }}">{{ t.status }}</span></td></tr>
+          {% else %}
+            <tr><td colspan="4" class="text-muted">No transactions yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

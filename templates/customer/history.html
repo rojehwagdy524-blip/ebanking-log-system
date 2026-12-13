@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Transaction history</h4>
+<form class="row g-2 align-items-end mb-3" method="get">
+  <div class="col-sm-4"><label class="form-label" for="from">From</label>
+    <input class="form-control" type="date" id="from" name="from" value="{{ date_from }}"></div>
+  <div class="col-sm-4"><label class="form-label" for="to">To</label>
+    <input class="form-control" type="date" id="to" name="to" value="{{ date_to }}"></div>
+  <div class="col-sm-4 d-grid"><button class="btn btn-primary">Filter</button></div>
+</form>
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table table-striped mb-0">
+  <thead><tr><th>Transaction ID</th><th>Date</th><th>Type</th><th>From / To</th><th class="text-end">Amount</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for t in rows %}
+    <tr>
+      <td>{{ t.transaction_id }}</td><td>{{ t.transaction_date }}</td><td>{{ t.transaction_type }}</td>
+      <td class="small">{{ t.from_number or '-' }} &rarr; {{ t.to_number or '-' }}</td>
+      <td class="text-end">{{ t.amount|egp }}</td>
+      <td><span class="badge badge-{{ t.status }}">{{ t.status }}</span></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-muted">No transactions found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}
